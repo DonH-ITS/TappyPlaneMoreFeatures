@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TappyPlane.MainPage"
+             Title="">
+
+    <VerticalStackLayout Padding="10"
+                         Spacing="10"
+                         HorizontalOptions="Center">
+
+        <Label Text="Tappy Plane"
+               FontSize="24"
+               HorizontalOptions="Center" />
+
+        <Grid ColumnDefinitions="Auto,Auto,Auto,Auto"
+      HorizontalOptions="Center"
+      ColumnSpacing="10">
+
+            <Label x:Name="HighScoreLabel"
+           Text="High Score: 0"
+           FontSize="20"
+           VerticalOptions="Center"/>
+
+            <Label x:Name="ScoreLabel"
+           Text="Score: 0"
+           FontSize="20"
+           Grid.Column="1"
+           VerticalOptions="Center"/>
+
+            <HorizontalStackLayout Grid.Column="2"
+                           Spacing="2"
+                           VerticalOptions="Center">
+                <Label Text="Sound:"
+               FontSize="12"
+               VerticalOptions="Center"/>
+                <CheckBox x:Name="SoundSwitch"
+                  IsChecked="True"
+                  CheckedChanged="SoundSwitch_Toggled"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Grid.Column="3"
+                           Spacing="2"
+                           VerticalOptions="Center">
+                <Label Text="Rocks:"
+               FontSize="12"
+               VerticalOptions="Center"/>
+                <CheckBox x:Name="RockSwitch"
+                  IsChecked="True"
+                  CheckedChanged="RockCheckBox_CheckedChanged"/>
+            </HorizontalStackLayout>
+
+        </Grid>
+
+        <!-- The game area. The plane and rocks are created and added in code-behind. -->
+        <AbsoluteLayout x:Name="GameArea"
+                        WidthRequest="350"
+                        HeightRequest="600"
+                        IsClippedToBounds="True">
+
+            <AbsoluteLayout.GestureRecognizers>
+                <TapGestureRecognizer Tapped="GameArea_Tapped" />
+            </AbsoluteLayout.GestureRecognizers>
+
+            <!-- Background -->
+            <Image x:Name="BackGround1" Source="background.png"
+                   Aspect="AspectFill"
+                   InputTransparent="True"
+                   AbsoluteLayout.LayoutBounds="0,0,1,1"
+                   AbsoluteLayout.LayoutFlags="All" />
+            <Image x:Name="BackGround2" Source="background.png"
+                   Aspect="AspectFill"
+                   InputTransparent="True"
+                   AbsoluteLayout.LayoutBounds="0,0,1,1"
+                   AbsoluteLayout.LayoutFlags="All" />
+
+
+            <Image x:Name="Ground1"
+                   Source="grounddirt.png"
+                   Aspect="Fill"
+                   ZIndex="2"
+                   InputTransparent="True"
+                   AbsoluteLayout.LayoutBounds="0,529,352,71"
+                   AbsoluteLayout.LayoutFlags="None" />
+            <Image x:Name="Ground2"
+                   Source="grounddirt.png"
+                   Aspect="Fill"
+                   ZIndex="2"
+                   InputTransparent="True"
+                   AbsoluteLayout.LayoutBounds="350,529,352,71"
+                   AbsoluteLayout.LayoutFlags="None" />
+
+            <!-- Instructions / game over message -->
+            <Label x:Name="MessageLabel"
+                   Text="Tap to start"
+                   FontSize="20"
+                   TextColor="White"
+                   HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center"
+                   BackgroundColor="#80000000"
+                   ZIndex="10"
+                   InputTransparent="True"
+                   AbsoluteLayout.LayoutBounds="20,100,310,100"
+                   AbsoluteLayout.LayoutFlags="None" />
+
+        </AbsoluteLayout>
+
+    </VerticalStackLayout>
+
+</ContentPage>
